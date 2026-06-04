@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Cofre de Contas</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="titulo">
+                <i class="fas fa-chess-queen"></i> 
+                Meu Cofre de Contas
+                <i class="fas fa-gamepad"></i>
+            </h1>
+            <p class="subtitulo">Suas contas de jogos em um só lugar</p>
+        </header>
+
+        <div class="card">
+            <h2><i class="fas fa-plus-circle"></i> Nova Conta</h2>
+            <form id="formConta">
+                <div class="form-group">
+                    <label>🎮 Nome do Jogo *</label>
+                    <input type="text" id="nomeJogo" placeholder="Ex: Blox Fruits, Roblox..." required>
+                </div>
+                <div class="form-group">
+                    <label>👤 Usuário / E-mail *</label>
+                    <input type="text" id="usuario" placeholder="Seu usuário" required>
+                </div>
+                <div class="form-group">
+                    <label>🔑 Senha *</label>
+                    <input type="password" id="senha" placeholder="Sua senha" required>
+                </div>
+                <div class="form-group">
+                    <label>📝 Observações</label>
+                    <textarea id="observacoes" rows="3" placeholder="Informações extras..."></textarea>
+                </div>
+                <button type="submit" id="btnSalvar" class="btn-salvar">
+                    <i class="fas fa-save"></i> Salvar Conta
+                </button>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="lista-header">
+                <h2><i class="fas fa-list"></i> Minhas Contas</h2>
+                <div class="pesquisa">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="campoPesquisa" placeholder="Pesquisar...">
+                </div>
+            </div>
+            <div id="listaContas" class="lista-contas">
+                <div class="nenhuma-conta">
+                    <i class="fas fa-folder-open"></i>
+                    <p>Nenhuma conta cadastrada</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalEdicao" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-edit"></i> Editar Conta</h2>
+                <span class="fechar">&times;</span>
+            </div>
+            <form id="formEdicao">
+                <input type="hidden" id="editId">
+                <div class="form-group">
+                    <label>Nome do Jogo</label>
+                    <input type="text" id="editNomeJogo" required>
+                </div>
+                <div class="form-group">
+                    <label>Usuário</label>
+                    <input type="text" id="editUsuario" required>
+                </div>
+                <div class="form-group">
+                    <label>Senha</label>
+                    <input type="password" id="editSenha" required>
+                </div>
+                <div class="form-group">
+                    <label>Observações</label>
+                    <textarea id="editObservacoes" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn-atualizar">Atualizar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
